@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prachi ❤️ Arpit | A Special Question</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffc3a0);
+color:white;
+text-align:center;
+}
+
+.container{
+background:rgba(0,0,0,0.35);
+padding:50px;
+border-radius:30px;
+backdrop-filter:blur(12px);
+max-width:700px;
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+animation:fadeIn 2s ease;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:70px;
+margin-bottom:10px;
+}
+
+h2{
+font-weight:400;
+margin-top:0;
+}
+
+.story{
+font-size:18px;
+line-height:1.6;
+margin-top:20px;
+}
+
+button{
+margin:20px;
+padding:14px 32px;
+font-size:20px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.yes{
+background:#00ffb3;
+color:black;
+font-weight:600;
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+.yes:hover{
+transform:scale(1.1);
+}
+
+.no{
+background:#ff4d6d;
+color:white;
+position:relative;
+}
+
+#message{
+margin-top:25px;
+font-size:26px;
+font-weight:600;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(40px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.heart{
+position:absolute;
+color:white;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1}
+100%{transform:translateY(-1000px);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9d7c6c0c9e.mp3?filename=romantic-love-112199.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>Prachi ❤️</h1>
+<h2>A message from Arpit</h2>
+
+<div class="story">
+Some people search their whole life for someone special…<br><br>
+But somehow the universe was kind to me.
+
+The day you came into my life, everything changed.
+
+My days became brighter ☀️<br>
+My smile became real 😊<br>
+And my heart found its home ❤️
+
+Prachi… you are not just someone I love.
+
+You are my happiness,
+my peace,
+and the most beautiful part of my life.
+
+And today I want to ask you something very special...
+</div>
+
+<h2>Will you be mine forever? 💍</h2>
+
+<button class="yes" onclick="yesClick()">YES 💖</button>
+<button class="no" onmouseover="moveButton()">NO 😜</button>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+
+function yesClick(){
+ document.getElementById('message').innerHTML = "Prachi said YES! 💍❤️ Our forever starts now!";
+ createHearts(80);
+}
+
+function moveButton(){
+ const btn=document.querySelector('.no');
+ const x=Math.random()*400-200;
+ const y=Math.random()*400-200;
+ btn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+function createHearts(num){
+ for(let i=0;i<num;i++){
+ const heart=document.createElement('div');
+ heart.className='heart';
+ heart.innerHTML='❤️';
+ heart.style.left=Math.random()*100+'vw';
+ heart.style.fontSize=(Math.random()*30+20)+'px';
+ heart.style.animationDuration=(Math.random()*3+3)+'s';
+ document.body.appendChild(heart);
+ }
+}
+
+setInterval(()=>createHearts(2),800);
+
+</script>
+
+</body>
+</html>
